@@ -42,11 +42,11 @@ func parseAuthCookie(req *http.Request, username, password string) (time.Time, b
 func newAuthCookie(username, password, basepath string, issued time.Time) *http.Cookie {
 	ts := strconv.FormatInt(issued.Unix(), 10)
 	return &http.Cookie{
-		Name:     authCookieName,
-		Value:    username + ":" + ts + ":" + secret(username+":"+ts, password),
-		MaxAge:   int(authMaxAge / time.Second),
-		Path:     basepath,
-		Secure:   true,
+		Name:   authCookieName,
+		Value:  username + ":" + ts + ":" + secret(username+":"+ts, password),
+		MaxAge: int(authMaxAge / time.Second),
+		Path:   basepath,
+		//		Secure:   true,		//this blocks browser login from non-localhost
 		SameSite: http.SameSiteLaxMode,
 		HttpOnly: true,
 	}
